@@ -1,0 +1,162 @@
+# Log Monitoring Script
+
+## Overview
+
+This Bash script monitors specified log files inside `/var/log` and checks for suspicious activities such as:
+
+* Error messages
+* Warning messages
+* Failed operations
+* Access denied events
+
+When suspicious entries are found, the script:
+
+1. Displays an alert on the terminal.
+2. Counts the number of matching events.
+3. Saves the suspicious log entries to separate log files for later analysis.
+
+---
+
+## Features
+
+* Root privilege verification
+* Reads log file names from an external file (`services.txt`)
+* Scans the latest 5 log entries of each log file
+* Detects:
+
+  * error
+  * warning
+  * failed
+  * denied
+* Counts detected suspicious entries
+* Creates log reports automatically
+* Handles missing log files gracefully
+* Colored terminal output for better readability
+
+---
+
+## Requirements
+
+* Linux operating system
+* Bash shell
+* Root privileges
+* Access to `/var/log`
+
+---
+
+## File Structure
+
+```text
+project/
+├── monitor.sh
+├── services.txt
+└── error.log/
+```
+
+---
+
+## services.txt Example
+
+Add the log files you want to monitor:
+
+```text
+syslog
+auth.log
+kern.log
+mail.log
+```
+
+Each line should contain one log filename.
+
+---
+
+## Usage
+
+### Make the script executable
+
+```bash
+chmod +x monitor.sh
+```
+
+### Run the script
+
+```bash
+sudo ./monitor.sh
+```
+
+---
+
+## How It Works
+
+1. Checks whether the script is executed as root.
+2. Loads log file names from `services.txt`.
+3. Reads the last 5 lines of each log file.
+4. Searches for the following patterns:
+
+```text
+error
+warning
+failed
+denied
+```
+
+5. If matches are found:
+
+   * Counts the occurrences.
+   * Displays an alert.
+   * Saves the logs into the output directory.
+
+6. If no suspicious activity is found:
+
+   * Displays a success message.
+
+7. If a log file does not exist:
+
+   * Displays a warning message.
+
+---
+
+## Example Output
+
+```text
+we found some suspicious activities auth.log --> Error:2
+
+Not any suspicious activities in mail.log
+
+This abc.log is not found please check!
+```
+
+---
+
+## Learning Concepts Used
+
+This project demonstrates:
+
+* Arrays
+* Loops
+* Conditional statements
+* File handling
+* Log monitoring
+* Pattern matching with grep/egrep
+* Root privilege checking
+* Bash scripting best practices
+
+---
+
+## Future Improvements
+
+Possible enhancements:
+
+* Monitor all log lines instead of only the last 5
+* Generate summary reports
+* Email notifications
+* Cron job automation
+* Support custom search patterns
+* Export reports in CSV format
+* Add timestamps for every detected event
+
+---
+
+## Author
+
+Created as a Linux Administration and Bash Scripting practice project.
